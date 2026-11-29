@@ -15,5 +15,5 @@ public interface TableReservationRepository extends JpaRepository<TableReservati
 
     List<TableReservation> findByUser(UserEntity user);
 
-    boolean existsByTableAndReservationDate(TableEntity table, LocalDate reservationDate, LocalTime reservationTime);
+    boolean existsByTableAndReservationDateAndReservationTime(TableEntity table, LocalDate reservationDate, LocalTime reservationTime);
 }

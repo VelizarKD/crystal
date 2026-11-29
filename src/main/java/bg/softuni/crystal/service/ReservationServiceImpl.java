@@ -1,0 +1,64 @@
+package bg.softuni.crystal.service;
+
+import bg.softuni.crystal.domain.dtos.binding.ReservationCreateDto;
+import bg.softuni.crystal.domain.entities.TableEntity;
+import bg.softuni.crystal.domain.entities.TableReservation;
+import bg.softuni.crystal.domain.entities.UserEntity;
+import bg.softuni.crystal.repositories.TableRepository;
+import bg.softuni.crystal.repositories.TableReservationRepository;
+import bg.softuni.crystal.repositories.UserRepository;
+import jakarta.transaction.Transactional;
+import org.springframework.stereotype.Service;
+
+@Service
+public class ReservationServiceImpl implements ReservationService {
+
+    private final TableReservationRepository reservationRepository;
+    private final TableRepository tableRepository;
+    private final UserRepository userRepository;
+
+    public ReservationServiceImpl(
+            TableReservationRepository reservationRepository,
+            TableRepository tableRepository,
+            UserRepository userRepository) {
+        this.reservationRepository = reservationRepository;
+        this.tableRepository = tableRepository;
+        this.userRepository = userRepository;
+
+    }
+    @Override
+    @Transactional
+    public boolean createReservation(ReservationCreateDto reservationData, String userEmail) {
+        TableEntity table = tableRepository.findById(reservationData.getTableId()).orElse(null);
+
+        UserEntity user = userRepository.findByEmail(userEmail).orElse(null);
+
+        if (table == null || user == null) {
+            return false;
+        }
+
+        if (table.getCapacity() < reservationData.getGuestCount()) {
+            return false;
+        }
+
+        boolean tableIsReserved = reservationRepository.existsByTableAndReservationDateAndReservationTime(
+                table,
+                reservationData.getReservationDate(),
+                reservationData.getReservationTime()
+        );
+        if (tableIsReserved) {
+            return false;
+        }
+
+        TableReservation reservation = new TableReservation()
+                .setReservationDate(reservationData.getReservationDate())
+                .setReservationTime(reservationData.getReservationTime())
+                .setGuestCount(reservationData.getGuestCount())
+                .setTable(table)
+                .setUser(user);
+
+        reservationRepository.save(reservation);
+        return true;
+
+    }
+}

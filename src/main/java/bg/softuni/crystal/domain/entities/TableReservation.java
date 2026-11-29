@@ -6,7 +6,6 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Min;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -18,6 +17,7 @@ public class TableReservation extends BaseEntity{
     @NotNull
     private LocalDate reservationDate;
 
+    @NotNull
     private LocalTime reservationTime;
 
     @NotNull
