@@ -8,6 +8,7 @@ import org.springframework.ui.Model;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 
@@ -33,7 +34,7 @@ public class ReservationController {
 
         return "reservations/new";
     }
-
+    @PostMapping("/new")
     public String createReservation(
             @Valid @ModelAttribute("reservation") ReservationCreateDto reservation,
             BindingResult bindingResult,
@@ -61,5 +62,13 @@ public class ReservationController {
 
         return "redirect:/reservations/new?success";
 
+    }
+    @GetMapping("/mine")
+    public String showMyReservations(Model model, Principal principal) {
+        model.addAttribute(
+                "reservations",
+                reservationService.findReservationsByUserEmail(principal.getName())
+        );
+        return "reservations/mine";
     }
 }

@@ -10,6 +10,8 @@ import bg.softuni.crystal.repositories.UserRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class ReservationServiceImpl implements ReservationService {
 
@@ -60,5 +62,19 @@ public class ReservationServiceImpl implements ReservationService {
         reservationRepository.save(reservation);
         return true;
 
+    }
+
+    @Override
+    public List<TableReservation> findReservationsByUserEmail(String userEmail) {
+        UserEntity user = userRepository.findByEmail(userEmail)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("User not found: " + userEmail));
+
+        return reservationRepository.findByUser(user);
+    }
+
+    @Override
+    public List<TableReservation> findAllReservations() {
+        return reservationRepository.findAll();
     }
 }
