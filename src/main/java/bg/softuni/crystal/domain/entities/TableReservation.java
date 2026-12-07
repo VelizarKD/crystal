@@ -1,9 +1,7 @@
 package bg.softuni.crystal.domain.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
+import bg.softuni.crystal.domain.enums.ReservationStatusEnum;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 
@@ -23,6 +21,9 @@ public class TableReservation extends BaseEntity{
     @NotNull
     @Min(1)
     private Integer guestCount;
+
+    @Enumerated(EnumType.STRING)
+    private ReservationStatusEnum status = ReservationStatusEnum.PENDING;
 
     @NotNull
     @ManyToOne
@@ -62,6 +63,15 @@ public class TableReservation extends BaseEntity{
 
     public TableReservation setGuestCount(Integer guestCount) {
         this.guestCount = guestCount;
+        return this;
+    }
+
+    public ReservationStatusEnum getStatus() {
+        return status;
+    }
+
+    public TableReservation setStatus(ReservationStatusEnum status) {
+        this.status = status;
         return this;
     }
 

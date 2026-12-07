@@ -31,6 +31,8 @@
                         <li class="nav-item px-lg-4"><a class="nav-link text-uppercase" th:href="@{/about}">About</a></li>
                         <li class="nav-item px-lg-4"><a class="nav-link text-uppercase" th:href="@{/menu}">Products</a></li>
                         <li class="nav-item px-lg-4"><a class="nav-link text-uppercase" th:href="@{/visit}">Store</a></li>
+                        <li class="nav-item px-lg-4"><a class="nav-link text-uppercase" th:href="@{/reservations/new}">Make a reservation</a></li>
+                        <li class="nav-item px-4"><a class="nav-link text-uppercase" th:href="@{/reservations/mine}">My reservations</a></li>
                     </ul>
                 </div>
             </div>
@@ -38,7 +40,7 @@
         <section class="page-section clearfix">
             <div class="container">
                 <div class="intro">
-                    <img class="intro-img img-fluid mb-3 mb-lg-0 rounded" src="assets/img/intro.jpg" alt="..." />
+                    <img class="intro-img img-fluid mb-3 mb-lg-0 rounded" th:src="@{/assets/img/bar-interior.jpg.JPEG}" alt="Inside Bar Crystal" />
                     <div class="intro-text left-0 text-center bg-faded p-5 rounded">
                         <h2 class="section-heading mb-4">
                             <span class="section-heading-upper">Fresh Coffee</span>

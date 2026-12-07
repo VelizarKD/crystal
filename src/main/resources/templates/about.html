@@ -31,13 +31,15 @@
                         <li class="nav-item px-lg-4"><a class="nav-link text-uppercase" th:href="@{/about}">About</a></li>
                         <li class="nav-item px-lg-4"><a class="nav-link text-uppercase" th:href="@{/menu}">Products</a></li>
                         <li class="nav-item px-lg-4"><a class="nav-link text-uppercase" th:href="@{/visit}">Store</a></li>
+                        <li class="nav-item px-lg-4"><a class="nav-link text-uppercase" th:href="@{/reservations/new}">Make a reservation</a></li>
+                        <li class="nav-item px-4"><a class="nav-link text-uppercase" th:href="@{/reservations/mine}">My reservations</a></li>
                     </ul>
                 </div>
             </div>
         </nav>
         <section class="page-section about-heading">
             <div class="container">
-                <img class="img-fluid rounded about-heading-img mb-3 mb-lg-0" src="assets/img/about.jpg" alt="..." />
+                <img class="img-fluid rounded about-heading-img mb-3 mb-lg-0" th:src="@{assets/img/bar-staff.jpg.JPEG}" alt="..." />
                 <div class="about-heading-content">
                     <div class="row">
                         <div class="col-xl-9 col-lg-10 mx-auto">

@@ -3,6 +3,7 @@ package bg.softuni.crystal.repositories;
 import bg.softuni.crystal.domain.entities.TableEntity;
 import bg.softuni.crystal.domain.entities.TableReservation;
 import bg.softuni.crystal.domain.entities.UserEntity;
+import bg.softuni.crystal.domain.enums.ReservationStatusEnum;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.time.LocalDate;
 import java.util.List;
@@ -15,5 +16,10 @@ public interface TableReservationRepository extends JpaRepository<TableReservati
 
     List<TableReservation> findByUser(UserEntity user);
 
-    boolean existsByTableAndReservationDateAndReservationTime(TableEntity table, LocalDate reservationDate, LocalTime reservationTime);
+    boolean existsByTableAndReservationDateAndReservationTimeAndStatusNot(
+            TableEntity table,
+            LocalDate reservationDate,
+            LocalTime reservationTime,
+            ReservationStatusEnum status
+    );
 }
