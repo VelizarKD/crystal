@@ -25,6 +25,12 @@
                             <span class="section-heading-upper">Administration</span>
                             <span class="section-heading-lower">All Reservations</span>
                         </h2>
+                        <p th:if="${param.updated}" class="text-bg-success text-center">
+                            Reservation status updated.
+                        </p>
+                        <p th:if="${param.error}" class="text-danger text-center">
+                            The status could not be changed. Cancelled reservations cannot be reopened.
+                        </p>
 
                         <p th:if="${#lists.isEmpty(reservations)}" class="text-center">
                             There are no reservations yet.
@@ -40,6 +46,8 @@
                                     <th>Time</th>
                                     <th>Guests</th>
                                     <th>Table</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -49,6 +57,25 @@
                                     <td th:text="${reservation.reservationTime}"></td>
                                     <td th:text="${reservation.guestCount}"></td>
                                     <td th:text="|Table ${reservation.table.id}|"></td>
+
+                                    <td th:text="${reservation.status}"></td>
+                                    <td>
+                                        <form th:action="@{/admin/reservations/{id}/status(id=${reservation.id})}"
+                                              method="post"
+                                              class="d-flex gap-2">
+
+                                            <select name="status" class="form-select">
+                                                <option th:each="status : ${statuses}"
+                                                        th:value="${status}"
+                                                        th:text="${status}"
+                                                        th:selected="${status == reservation.status}">
+
+                                                </option>
+                                            </select>
+
+                                            <button type="submit" class="btn btn-primary">Update</button>
+                                        </form>
+                                    </td>
                                 </tr>
                                 </tbody>
                             </table>
