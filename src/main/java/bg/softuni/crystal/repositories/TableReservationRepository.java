@@ -7,7 +7,7 @@ import bg.softuni.crystal.domain.enums.ReservationStatusEnum;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.time.LocalDate;
 import java.util.List;
-import java.time.LocalTime;
+
 
 public interface TableReservationRepository extends JpaRepository<TableReservation, Long> {
     List<TableReservation> findByReservationDate(LocalDate reservationDate);
@@ -16,10 +16,14 @@ public interface TableReservationRepository extends JpaRepository<TableReservati
 
     List<TableReservation> findByUser(UserEntity user);
 
-    boolean existsByTableAndReservationDateAndReservationTimeAndStatusNot(
+    boolean existsByTableAndReservationDateAndStatusNot(
             TableEntity table,
             LocalDate reservationDate,
-            LocalTime reservationTime,
+            ReservationStatusEnum status
+    );
+
+    List<TableReservation> findByReservationDateAndStatusNot(
+            LocalDate reservationDate,
             ReservationStatusEnum status
     );
 }

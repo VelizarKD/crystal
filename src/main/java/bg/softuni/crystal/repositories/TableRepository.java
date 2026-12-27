@@ -7,4 +7,5 @@ import java.util.List;
 
 public interface TableRepository extends JpaRepository<TableEntity, Long> {
     List<TableEntity> findByCapacityGreaterThanEqual(int capacity);
+    boolean existsByName(String name);
 }

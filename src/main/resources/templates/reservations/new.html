@@ -58,6 +58,9 @@
                                        id="reservationTime"
                                        class="form-control"
                                        th:field="*{reservationTime}"
+                                       min="09:00"
+                                       max="21:30"
+                                       step="60"
                                        required>
                             </div>
 
@@ -80,7 +83,7 @@
                                     <option value="" disabled>Select a table</option>
                                     <option th:each="table : ${tables}"
                                             th:value="${table.id}"
-                                            th:text="|Table ${table.id} — up to ${table.capacity} guests|">
+                                            th:text="|${table.name} - up to ${table.capacity} guests - ${table.smokingAllowed ? 'Smoking Area' : 'Non-smoking area'}|">
                                     </option>
                                 </select>
                             </div>

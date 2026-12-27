@@ -10,6 +10,8 @@ public class TableEntity extends BaseEntity{
 
     @NotNull
     private int capacity;
+    private String name;
+    private boolean smokingAllowed;
 
     public TableEntity() {
     }
@@ -20,6 +22,24 @@ public class TableEntity extends BaseEntity{
 
     public TableEntity setCapacity(int capacity) {
         this.capacity = capacity;
+        return this;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public TableEntity setName(String name) {
+        this.name = name;
+        return this;
+    }
+
+    public boolean isSmokingAllowed() {
+        return smokingAllowed;
+    }
+
+    public TableEntity setSmokingAllowed(boolean smokingAllowed) {
+        this.smokingAllowed = smokingAllowed;
         return this;
     }
 }

@@ -26,6 +26,14 @@
                             <span class="section-heading-lower">My Reservations</span>
                         </h2>
 
+                        <p th:if="${param.cancelled}" class="text-bg-success text-center">
+                            Reservation cancelled.
+                        </p>
+
+                        <p th:if="${param.cancelError}" class="text-danger text-center">
+                            This reservation could not be cancelled.
+                        </p>
+
                         <p th:if="${#lists.isEmpty(reservations)}" class="text-center">
                             You do not have any reservations yet.
                         </p>
@@ -39,6 +47,8 @@
                                     <th>Time</th>
                                     <th>Guests</th>
                                     <th>Table</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -47,6 +57,20 @@
                                     <td th:text="${reservation.reservationTime}"></td>
                                     <td th:text="${reservation.guestCount}"></td>
                                     <td th:text="|Table ${reservation.table.id}|"></td>
+                                    <td th:text="${reservation.status}"></td>
+                                    <td>
+                                        <form th:if="${reservation.status.name() != 'CANCELLED'}"
+                                              th:action="@{/reservations/{id}/cancel(id=${reservation.id})}"
+                                              method="post">
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                                Cancel
+                                            </button>
+                                        </form>
+
+                                        <span th:if="${reservation.status.name() == 'CANCELLED'}"}>
+                                            Cancelled
+                                        </span>
+                                    </td>
                                 </tr>
                                 </tbody>
                             </table>
