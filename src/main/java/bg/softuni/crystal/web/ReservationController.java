@@ -37,9 +37,11 @@ public class ReservationController {
             @RequestParam(required = false)
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
             LocalDate date,
+            @RequestParam(required = false) Integer guestCount,
             Model model) {
 
         ReservationCreateDto reservation = new ReservationCreateDto();
+        reservation.setGuestCount(guestCount);
 
         if (date == null) {
             model.addAttribute("tables", tableRepository.findAll());
@@ -47,11 +49,12 @@ public class ReservationController {
             reservation.setReservationDate(date);
             model.addAttribute(
                     "tables",
-                    reservationService.findAvailableTablesForDate(date)
+                    reservationService.findAvailableTablesForDate(date, guestCount)
             );
         }
 
         model.addAttribute("selectedDate", date);
+        model.addAttribute("selectedGuestCount", guestCount);
         model.addAttribute("reservation", reservation);
 
         return "reservations/new";
@@ -65,7 +68,7 @@ public class ReservationController {
             Principal principal) {
 
         if (bindingResult.hasErrors()) {
-            model.addAttribute("tables", tableRepository.findAll());
+            model.addAttribute("selectedDate", reservation.getReservationDate());
             return "reservations/new";
         }
 
@@ -75,7 +78,15 @@ public class ReservationController {
         );
 
         if (result != ReservationCreationResultEnum.CREATED) {
-            model.addAttribute("tables", tableRepository.findAll());
+            model.addAttribute(
+                    "tables",
+                    reservation.getReservationDate() == null
+                            ? tableRepository.findAll()
+                            : reservationService.findAvailableTablesForDate(
+                            reservation.getReservationDate(),
+                            reservation.getGuestCount()
+                    )
+            );
 
             model.addAttribute("reservationError", switch (result) {
                 case INVALID_TIME -> "Choose a time between 09:00 and 21:30.";

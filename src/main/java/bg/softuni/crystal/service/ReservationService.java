@@ -16,6 +16,6 @@ public interface ReservationService {
     List<TableReservation> findAllReservations();
     boolean updateReservationStatus(Long reservationId, ReservationStatusEnum newStatus);
     boolean cancelReservationByUser(Long reservationId, String userEmail);
-    List<TableEntity> findAvailableTablesForDate(LocalDate date);
+    List<TableEntity> findAvailableTablesForDate(LocalDate date, Integer guestCount);
 
 }

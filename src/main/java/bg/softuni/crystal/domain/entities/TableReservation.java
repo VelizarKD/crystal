@@ -5,12 +5,16 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 
+import java.util.Set;
+import java.util.LinkedHashSet;
+
+import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
 @Entity
 @Table(name = "table_reservations")
-public class TableReservation extends BaseEntity{
+public class TableReservation extends BaseEntity {
 
     @NotNull
     private LocalDate reservationDate;
@@ -29,6 +33,14 @@ public class TableReservation extends BaseEntity{
     @ManyToOne
     @JoinColumn(name = "table_id", referencedColumnName = "id")
     private TableEntity table;
+
+    @ManyToMany
+    @JoinTable(
+            name = "reservation_tables",
+            joinColumns = @JoinColumn(name = "reservation_id"),
+            inverseJoinColumns = @JoinColumn(name = "table_id")
+    )
+    private Set<TableEntity> tables = new LinkedHashSet<>();
 
     @NotNull
     @ManyToOne

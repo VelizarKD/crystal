@@ -33,7 +33,44 @@
                            role="alert">
                         </p>
 
-                        <form th:action="@{/reservations/new}"
+                        <form th:action="@{/reservations/new}" method="get" class="mb-4">
+                            <div class="mb-3">
+                                <label for="date" class="form-label">Reservation date</label>
+                                <input type="date"
+                                       id="date"
+                                       name="date"
+                                       class="form-control"
+                                       th:value="${selectedDate}"
+                                       required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="guestCount" class="form-label">Number of guests</label>
+                                <input type="number"
+                                id="guestCount"
+                                name="guestCount"
+                                class="form-control"
+                                min="1"
+                                th:value="${selectedGuestCount}"
+                                required>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">
+                                Check Availability
+                            </button>
+                        </form>
+
+                        <p th:if="${selectedDate == null}" class="text-center">
+                            Select a date and check availability to see the tables.
+                        </p>
+
+                        <p th:if="${selectedDate != null and #lists.isEmpty(tables)}"
+                           class="text-center text-danger">
+                            No tables are available for this date. Please choose another date.
+                        </p>
+
+                        <form th:if="${selectedDate != null and !#lists.isEmpty(tables)}"
+                              th:action="@{/reservations/new}"
                               th:object="${reservation}"
                               method="post">
 
@@ -43,14 +80,12 @@
                                 Please check the form fields and try again.
                             </p>
 
-                            <div class="mb-3">
-                                <label for="reservationDate" class="form-label">Date</label>
-                                <input type="date"
-                                       id="reservationDate"
-                                       class="form-control"
-                                       th:field="*{reservationDate}"
-                                       required>
-                            </div>
+                            <p class="text-center">
+                                Available tables for
+                                <span th:text="${selectedDate}"></span>
+                            </p>
+
+                            <input type="hidden" th:field="*{reservationDate}">
 
                             <div class="mb-3">
                                 <label for="reservationTime" class="form-label">Time</label>

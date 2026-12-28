@@ -101,7 +101,7 @@ public class ReservationServiceImpl implements ReservationService {
         return reservationRepository.findAll();
     }
 
-    public List<TableEntity> findAvailableTablesForDate(LocalDate date) {
+    public List<TableEntity> findAvailableTablesForDate(LocalDate date, Integer guestCount) {
         Set<Long> reservedTablesIds = reservationRepository.findByReservationDateAndStatusNot(
                 date,
                 ReservationStatusEnum.CANCELLED
@@ -113,6 +113,7 @@ public class ReservationServiceImpl implements ReservationService {
         return tableRepository.findAll()
                 .stream()
                 .filter(table -> !reservedTablesIds.contains(table.getId()))
+                .filter(table -> guestCount == null || table.getCapacity() >= guestCount)
                 .toList();
     }
 
