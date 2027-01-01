@@ -92,7 +92,8 @@ public class ReservationController {
                 case INVALID_TIME -> "Choose a time between 09:00 and 21:30.";
                 case TABLE_NOT_FOUND -> "The selected table could not be found.";
                 case USER_NOT_FOUND -> "Your account could not be found. Please sign in again.";
-                case CAPACITY_EXCEEDED -> "The selected table does not have enough seats.";
+                case CAPACITY_EXCEEDED -> "The selected table do not have enough combined seats";
+                case INVALID_TABLE_COMBINATION -> "Choose tables from the same area: smoking or non-smoking.";
                 case TABLE_ALREADY_RESERVED ->
                         "This table is already reserved for this date. Choose another table or date.";
                 case CREATED -> "Reservation created successfully.";

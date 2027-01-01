@@ -96,6 +96,15 @@ public class TableReservation extends BaseEntity {
         return this;
     }
 
+    public Set<TableEntity> getTables() {
+        return tables;
+    }
+
+    public TableReservation setTables(Set<TableEntity> tables) {
+        this.tables = tables;
+        return this;
+    }
+
     public UserEntity getUser() {
         return user;
     }

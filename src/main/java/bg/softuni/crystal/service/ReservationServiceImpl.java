@@ -79,7 +79,7 @@ public class ReservationServiceImpl implements ReservationService {
                 .setReservationDate(reservationData.getReservationDate())
                 .setReservationTime(reservationData.getReservationTime())
                 .setGuestCount(reservationData.getGuestCount())
-                .setTable(table)
+                .setTables(Set.of(table))
                 .setUser(user);
 
         reservationRepository.save(reservation);
@@ -100,15 +100,24 @@ public class ReservationServiceImpl implements ReservationService {
     public List<TableReservation> findAllReservations() {
         return reservationRepository.findAll();
     }
-
+    @Override
+    @Transactional
     public List<TableEntity> findAvailableTablesForDate(LocalDate date, Integer guestCount) {
-        Set<Long> reservedTablesIds = reservationRepository.findByReservationDateAndStatusNot(
-                date,
-                ReservationStatusEnum.CANCELLED
-        )
-                .stream()
-                .map(reservation -> reservation.getTable().getId())
-                .collect(Collectors.toSet());
+        Set<Long> reservedTablesIds =
+                reservationRepository.findByReservationDateAndStatusNot(
+                                date,
+                                ReservationStatusEnum.CANCELLED
+                        )
+                        .stream()
+                        .flatMap(reservation -> {
+                            if (reservation.getTables().isEmpty()) {
+                                return java.util.stream.Stream.of(reservation.getTable());
+                            }
+
+                            return reservation.getTables().stream();
+                        })
+                        .map(TableEntity::getId)
+                        .collect(Collectors.toSet());
 
         return tableRepository.findAll()
                 .stream()

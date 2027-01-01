@@ -4,6 +4,8 @@ import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.NotEmpty;
+import java.util.Set;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -21,9 +23,8 @@ public class ReservationCreateDto {
     @Min(1)
     private Integer guestCount;
 
-    @NotNull
-    @Positive
-    private Long tableId;
+    @NotEmpty
+    private Set<@NotNull @Positive Long> tableIds;
 
 
     public LocalDate getReservationDate() {
@@ -53,12 +54,12 @@ public class ReservationCreateDto {
         return this;
     }
 
-    public Long getTableId() {
-        return tableId;
+    public Set<Long> getTableIds() {
+        return tableIds;
     }
 
-    public ReservationCreateDto setTableId(Long tableId) {
-        this.tableId = tableId;
+    public ReservationCreateDto setTableIds(Set<Long> tableIds) {
+        this.tableIds = tableIds;
         return this;
     }
 }

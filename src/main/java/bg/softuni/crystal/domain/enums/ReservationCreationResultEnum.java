@@ -6,5 +6,7 @@ public enum ReservationCreationResultEnum {
     TABLE_NOT_FOUND,
     USER_NOT_FOUND,
     CAPACITY_EXCEEDED,
+    INVALID_TABLE_COMBINATION,
     TABLE_ALREADY_RESERVED
+
 }
