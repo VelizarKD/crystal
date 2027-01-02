@@ -25,7 +25,7 @@ public class ReservationServiceImpl implements ReservationService {
     private final TableReservationRepository reservationRepository;
     private final TableRepository tableRepository;
     private final UserRepository userRepository;
-    private static final LocalTime FIRST_RESERVATION_TIME = LocalTime.of(9,0);
+    private static final LocalTime FIRST_RESERVATION_TIME = LocalTime.of(9, 0);
     private static final LocalTime LAST_RESERVATION_TIME = LocalTime.of(21, 30);
 
     public ReservationServiceImpl(
@@ -42,14 +42,19 @@ public class ReservationServiceImpl implements ReservationService {
     @Transactional
     public ReservationCreationResultEnum createReservation(ReservationCreateDto reservationData, String userEmail) {
 
-        TableEntity table = tableRepository.findById(reservationData.getTableId())
-                .orElse(null);
-
         if (!isValidReservationTime(reservationData.getReservationTime())) {
             return ReservationCreationResultEnum.INVALID_TIME;
         }
 
-        if (table == null) {
+        if (reservationData.getTableIds() == null
+                || reservationData.getTableIds().isEmpty()) {
+            return ReservationCreationResultEnum.TABLE_NOT_FOUND;
+        }
+
+        List<TableEntity> tables =
+                tableRepository.findAllById(reservationData.getTableIds());
+
+        if (tables.size() != reservationData.getTableIds().size()) {
             return ReservationCreationResultEnum.TABLE_NOT_FOUND;
         }
 
@@ -60,18 +65,43 @@ public class ReservationServiceImpl implements ReservationService {
             return ReservationCreationResultEnum.USER_NOT_FOUND;
         }
 
-        if (table.getCapacity() < reservationData.getGuestCount()) {
+        int totalCapacity = tables.stream()
+                .mapToInt(TableEntity::getCapacity)
+                .sum();
+
+        if (totalCapacity < reservationData.getGuestCount()) {
             return ReservationCreationResultEnum.CAPACITY_EXCEEDED;
         }
 
-        boolean tableIsReserved =
-                reservationRepository.existsByTableAndReservationDateAndStatusNot(
-                        table,
-                        reservationData.getReservationDate(),
-                        ReservationStatusEnum.CANCELLED
+        boolean sameArea = tables.stream()
+                .allMatch(table ->
+                        table.isSmokingAllowed() == tables.get(0).isSmokingAllowed()
                 );
 
-        if (tableIsReserved) {
+        if (!sameArea) {
+            return ReservationCreationResultEnum.INVALID_TABLE_COMBINATION;
+        }
+
+        Set<Long> reservedTablesIds =
+                reservationRepository.findByReservationDateAndStatusNot(
+                                reservationData.getReservationDate(),
+                                ReservationStatusEnum.CANCELLED
+                        )
+                        .stream()
+                        .flatMap(reservation -> {
+                            if (reservation.getTables().isEmpty()) {
+                                return java.util.stream.Stream.of(reservation.getTable());
+                            }
+
+                            return reservation.getTables().stream();
+                        })
+                        .map(TableEntity::getId)
+                        .collect(Collectors.toSet());
+
+        boolean anyTableIsReserved = tables.stream()
+                .anyMatch(table -> reservedTablesIds.contains(table.getId()));
+
+        if (anyTableIsReserved) {
             return ReservationCreationResultEnum.TABLE_ALREADY_RESERVED;
         }
 
@@ -79,7 +109,8 @@ public class ReservationServiceImpl implements ReservationService {
                 .setReservationDate(reservationData.getReservationDate())
                 .setReservationTime(reservationData.getReservationTime())
                 .setGuestCount(reservationData.getGuestCount())
-                .setTables(Set.of(table))
+                .setTable(tables.get(0))
+                .setTables(Set.copyOf(tables))
                 .setUser(user);
 
         reservationRepository.save(reservation);
@@ -100,6 +131,7 @@ public class ReservationServiceImpl implements ReservationService {
     public List<TableReservation> findAllReservations() {
         return reservationRepository.findAll();
     }
+
     @Override
     @Transactional
     public List<TableEntity> findAvailableTablesForDate(LocalDate date, Integer guestCount) {
